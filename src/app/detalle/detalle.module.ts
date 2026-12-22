@@ -1,20 +1,7 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-
-import { IonicModule } from '@ionic/angular';
-
+import { CompartidoModule } from '../compartido/compartido.module';
+import { DetallePage } from './detalle.page';
 import { DetallePageRoutingModule } from './detalle-routing.module';
 
-import { DetallePage } from './detalle.page';
-
-@NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    DetallePageRoutingModule
-  ],
-  declarations: [DetallePage]
-})
+@NgModule({ imports: [CompartidoModule, DetallePageRoutingModule], declarations: [DetallePage] })
 export class DetallePageModule {}

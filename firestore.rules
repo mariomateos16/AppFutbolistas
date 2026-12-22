@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Temporada 2022/23: todos la ven, nadie la cambia desde la web
+    match /futbolistas/{id} {
+      allow read: if true;
+    }
+    // Cada visitante, solo su álbum
+    match /visitantes/{uid}/temporadas/{temporada}/cambios/{id} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && (request.resource.data.get('borrado', false) == true
+          || (request.resource.data.nombre is string && request.resource.data.nombre.size() <= 40
+            && request.resource.data.equipo is string && request.resource.data.goles is int
+            && request.resource.data.get('imagen', '').size() <= 700000));
+    }
+  }
+}

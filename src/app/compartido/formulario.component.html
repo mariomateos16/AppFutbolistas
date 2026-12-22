@@ -1,0 +1,66 @@
+<form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <header>
+    <h2>{{ jugador ? 'Editar futbolista' : 'Añadir futbolista' }}</h2>
+    <button type="button" class="cerrar" (click)="cerrar()" aria-label="Cerrar"><ion-icon name="close"></ion-icon></button>
+  </header>
+
+  <div class="cuerpo">
+    <div class="foto">
+      <div class="previa" *ngIf="equipo"><app-cromo [jugador]="previa" [equipo]="equipo"></app-cromo></div>
+      <div class="acciones">
+        <label class="zona" [class.encima]="arrastrando"
+          (dragover)="$event.preventDefault(); arrastrando = true" (dragleave)="arrastrando = false" (drop)="soltar($event)">
+          <input type="file" accept="image/*" (change)="elegir($event)">
+          <ion-icon name="camera-outline" aria-hidden="true"></ion-icon>
+          <span>{{ imagen ? 'Cambiar foto' : 'Subir foto' }}</span>
+          <small>También puedes arrastrarla aquí</small>
+        </label>
+        <button type="button" class="enlace" *ngIf="imagen" (click)="imagen = undefined">Quitar foto</button>
+        <p class="error" role="alert" *ngIf="errorFoto">{{ errorFoto }}</p>
+      </div>
+    </div>
+
+    <div class="campos">
+      <label>Nombre
+        <input formControlName="nombre" autocomplete="off" [attr.aria-invalid]="mal('nombre')">
+        <span class="error" *ngIf="mal('nombre')">Escribe el nombre</span></label>
+      <label>Apellido
+        <input formControlName="apellido" autocomplete="off"></label>
+      <label>Equipo
+        <select formControlName="equipo" [attr.aria-invalid]="mal('equipo')">
+          <option value="" disabled>Elige un equipo</option>
+          <option *ngFor="let e of equipos" [value]="e.id">{{ e.nombre }}</option>
+        </select>
+        <span class="error" *ngIf="mal('equipo')">Elige un equipo</span></label>
+      <label>Posición
+        <select formControlName="posicion" [attr.aria-invalid]="mal('posicion')">
+          <option value="" disabled>Elige una posición</option>
+          <option *ngFor="let p of posiciones" [value]="p">{{ p }}</option>
+        </select>
+        <span class="error" *ngIf="mal('posicion')">Elige una posición</span></label>
+      <label class="ancho">Nacionalidad
+        <input formControlName="nacionalidad" list="nacionalidades" autocomplete="off">
+        <datalist id="nacionalidades"><option *ngFor="let n of nacionalidades" [value]="n"></option></datalist></label>
+      <div class="numeros ancho">
+        <label>Edad
+          <input type="number" inputmode="numeric" formControlName="edad" [attr.aria-invalid]="mal('edad')">
+          <span class="error" *ngIf="mal('edad')">De 15 a 50</span></label>
+        <label>Dorsal
+          <input type="number" inputmode="numeric" formControlName="dorsal" [attr.aria-invalid]="mal('dorsal')">
+          <span class="error" *ngIf="mal('dorsal')">De 1 a 99</span></label>
+        <label>Goles
+          <input type="number" inputmode="numeric" formControlName="goles" [attr.aria-invalid]="mal('goles')">
+          <span class="error" *ngIf="mal('goles')">De 0 a 99</span></label>
+        <label>Asistencias
+          <input type="number" inputmode="numeric" formControlName="asistencias" [attr.aria-invalid]="mal('asistencias')">
+          <span class="error" *ngIf="mal('asistencias')">De 0 a 99</span></label>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="error" role="alert" *ngIf="errorGuardar">{{ errorGuardar }}</p>
+    <button type="button" class="boton claro" (click)="cerrar()">Cancelar</button>
+    <button type="submit" class="boton" [disabled]="guardando">{{ guardando ? 'Guardando' : jugador ? 'Guardar cambios' : 'Añadir futbolista' }}</button>
+  </footer>
+</form>

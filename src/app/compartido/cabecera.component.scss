@@ -1,0 +1,25 @@
+:host { display: block; background: var(--tinta-base); color: #fff; padding-top: env(safe-area-inset-top); }
+.barra {
+  max-width: var(--ancho); margin: auto; padding: 0 var(--margen);
+  height: 58px; display: flex; align-items: center; justify-content: space-between;
+}
+a { color: inherit; text-decoration: none; }
+.marca { font: 900 1.3rem/1 var(--display); font-stretch: 120%; }
+nav { display: flex; gap: 6px; height: 100%; }
+nav a {
+  display: flex; align-items: center; gap: 7px; padding: 0 14px; font-weight: 600;
+  box-shadow: inset 0 0 0 var(--tarjeta);
+}
+nav a.activo { box-shadow: inset 0 -4px 0 var(--tarjeta); }
+nav a:hover { color: var(--tarjeta); }
+a:focus-visible { outline-color: var(--tarjeta); outline-offset: -3px; }
+@media (max-width: 767px) {
+  .barra { height: 50px; }
+  nav {
+    position: fixed; z-index: 20; inset: auto 0 0; height: auto; gap: 0;
+    background: var(--tinta-base); padding-bottom: env(safe-area-inset-bottom);
+  }
+  nav a { flex: 1; flex-direction: column; gap: 2px; padding: 8px 0 7px; font-size: .78rem; justify-content: center; }
+  nav a.activo { box-shadow: inset 0 4px 0 var(--tarjeta); }
+  nav ion-icon { font-size: 1.35rem; }
+}

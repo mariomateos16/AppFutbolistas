@@ -1,5 +1,7 @@
 export const environment = {
   production: true,
+  /** Pon true cuando actives el acceso anónimo y publiques firestore.rules */
+  loginAnonimo: false,
   firebaseConfig : {
     apiKey: "AIzaSyA5crFp3MtPJCwyjI4uFbMmRRCuGpsH1cM",
     authDomain: "futbolistas-tema-2.firebaseapp.com",

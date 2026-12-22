@@ -1,0 +1,33 @@
+:host { display: block; height: 100%; background: var(--papel); color: var(--tinta-base); }
+form { height: 100%; display: flex; flex-direction: column; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; padding-top: calc(14px + env(safe-area-inset-top)); }
+h2 { margin: 0; font: 900 1.5rem/1.1 var(--display); }
+.cerrar { width: 44px; height: 44px; font-size: 1.6rem; display: grid; place-items: center; background: none; margin-right: -10px; }
+.cuerpo { flex: 1; overflow: auto; padding: 6px 20px 20px; display: grid; gap: 22px; grid-template-columns: 210px 1fr; align-items: start; }
+.previa { width: 100%; }
+.acciones { display: grid; gap: 8px; margin-top: 12px; }
+.zona {
+  position: relative; display: grid; justify-items: center; gap: 1px; padding: 12px; text-align: center; cursor: pointer;
+  border: 2px dashed #7488a3; border-radius: 5px; font-weight: 600;
+}
+.zona ion-icon { font-size: 1.5rem; }
+.zona small { font-weight: 400; color: var(--suave); }
+.zona input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.zona:hover, .zona.encima, .zona:focus-within { background: #fff; border-color: var(--tinta-base); }
+.enlace { background: none; text-decoration: underline; min-height: 36px; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.ancho { grid-column: 1 / -1; }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.campos label { display: grid; gap: 5px; font-weight: 600; font-size: .92rem; min-width: 0; }
+.error { color: #b3141c; font-weight: 600; font-size: .85rem; margin: 0; }
+footer {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: #fff;
+}
+footer .error { flex: 1 1 100%; }
+@media (max-width: 767px) {
+  .cuerpo { grid-template-columns: 1fr; }
+  .foto { display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: center; }
+  .numeros { grid-template-columns: 1fr 1fr; }
+  footer .boton { flex: 1; }
+}

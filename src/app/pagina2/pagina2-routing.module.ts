@@ -1,21 +1,6 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
-
+import { RouterModule } from '@angular/router';
 import { Pagina2Page } from './pagina2.page';
 
-const routes: Routes = [
-  {
-    path: '',
-    component: Pagina2Page
-  },
-  {
-    path:"home",
-    redirectTo:"/home"
-  }
-];
-
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
-})
+@NgModule({ imports: [RouterModule.forChild([{ path: '', component: Pagina2Page }])], exports: [RouterModule] })
 export class Pagina2PageRoutingModule {}

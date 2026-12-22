@@ -1,57 +1,103 @@
-<ion-header class="ion-text-center">
-  <ion-toolbar class="titulo">
-    <ion-title>
-      LaLiga Santander
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-header class="ion-no-border"><app-cabecera></app-cabecera></ion-header>
 
-<ion-content [fullscreen]="true">
-  
-  <h1 class="ion-text-center">Jugadores LaLiga Santander 2022/2023</h1>
-  <ion-img id="logo" src="https://assets.laliga.com/assets/logos/laliga-v/laliga-v-1200x1200.jpg"></ion-img>
-  <ion-list>
-      <ion-item *ngFor="let documentFutbolista of arrayColeccionFutbolistas" (click)="selecFutbo(documentFutbolista)">
-        <ion-grid>
-          <ion-row>
-            <img id="imagen" src='{{ documentFutbolista.data.imagen }}'>
-          </ion-row>
-          <ion-row>
-            <h2>{{ documentFutbolista.data.nombre }}</h2>&nbsp;&nbsp;<h2>{{ documentFutbolista.data.apellido }}</h2>
-          </ion-row>
-          <ion-row>
-            <h4>Edad: {{ documentFutbolista.data.edad }}</h4>&nbsp;&nbsp;&nbsp;<h4>Posición: {{ documentFutbolista.data.posicion }}</h4>
-          </ion-row>
-          <ion-row>
-            <h4>Equipo: {{ documentFutbolista.data.equipo }}</h4>
-          </ion-row>
-          <ion-row>
-            <h4>Nacionalidad: {{ documentFutbolista.data.nacionalidad }}</h4>
-          </ion-row>
-          <ion-row>
-            <h4>Goles: {{ documentFutbolista.data.goles }}</h4>&nbsp;&nbsp;&nbsp;<h4>Asistencias: {{ documentFutbolista.data.asistencias }}</h4>
-          </ion-row>
-        </ion-grid>
-      </ion-item>
-  </ion-list>
+<ion-content>
+  <main class="pagina">
+    <div class="titular">
+      <div>
+        <h1>Liga {{ archivo ? '2022/23' : temporada?.nombre }}</h1>
+        <p *ngIf="temporada">{{ estado }}<ng-container *ngIf="!archivo">. Goles y asistencias a {{ fecha }}.</ng-container></p>
+        <p *ngIf="!temporada">{{ error ? 'Sin datos' : 'Cargando futbolistas' }}</p>
+      </div>
+      <label class="temporada">Temporada
+        <select [ngModel]="archivo ? '2022-23' : 'actual'" (ngModelChange)="verTemporada($event)">
+          <option value="actual">Actual</option>
+          <option value="2022-23">2022/23</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="campo" role="group" aria-label="Elige un equipo" [class.pocos]="temporada && temporada.equipos.length < 10">
+      <svg class="lineas" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke">
+          <rect x="16" y="16" width="1168" height="388"/>
+          <path d="M600 16V404M16 100H180V320H16M1184 100H1020V320H1184M16 160H72V260H16M1184 160H1128V260H1184"/>
+          <circle cx="600" cy="210" r="86"/>
+        </g>
+      </svg>
+      <svg class="lineas vertical" viewBox="0 0 360 420" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-width="2">
+          <path d="M8 8H352V412H8ZM8 210H352M90 8V66H270V8M90 412V354H270V412"/><circle cx="180" cy="210" r="52"/>
+        </g>
+      </svg>
+      <button *ngFor="let e of temporada?.equipos" type="button" (click)="elegirEquipo(e.id)"
+        [attr.aria-pressed]="equipo === e.id" [class.apagado]="equipo && equipo !== e.id">
+        <app-camiseta [equipo]="e"></app-camiseta>
+        <span>{{ e.nombre }}</span>
+      </button>
+    </div>
+
+    <div class="aviso-error" *ngIf="error" role="alert">
+      <p>No se han podido cargar los futbolistas de la 2022/23. Comprueba la conexión e inténtalo de nuevo.</p>
+      <button type="button" class="boton" (click)="cargar()">Reintentar</button>
+    </div>
+
+    <ng-container *ngIf="temporada">
+      <div class="controles">
+        <label class="buscar">Buscar
+          <input type="search" placeholder="Nombre, país o equipo" [ngModel]="busqueda" (ngModelChange)="filtrar({ buscar: $event })">
+        </label>
+        <label>Posición
+          <select [ngModel]="posicion" (ngModelChange)="filtrar({ posicion: $event })">
+            <option value="">Todas</option>
+            <option *ngFor="let p of posiciones" [value]="p">{{ p }}</option>
+          </select>
+        </label>
+        <label>Ordenar
+          <select [ngModel]="vista" (ngModelChange)="filtrar({ ver: $event === 'equipos' ? null : $event })">
+            <option *ngFor="let v of vistas" [value]="v.id">{{ v.texto }}</option>
+          </select>
+        </label>
+        <button *ngIf="!archivo" type="button" class="boton" (click)="anadir()">
+          <ion-icon name="add" aria-hidden="true"></ion-icon>Añadir futbolista</button>
+      </div>
+
+      <div class="filtro" *ngIf="filtrando">
+        <span role="status">{{ lista.length }} {{ lista.length === 1 ? 'futbolista' : 'futbolistas' }}<ng-container *ngIf="equipoElegido"> en {{ equipoElegido.nombre }}</ng-container></span>
+        <button type="button" class="enlace" (click)="limpiar()">Quitar filtros</button>
+      </div>
+
+      <div class="vacio" *ngIf="!lista.length && (vista !== 'equipos' || !grupos.length)">
+        <p>Ningún futbolista coincide con la búsqueda.</p>
+      </div>
+
+      <div class="album" *ngIf="vista === 'equipos'; else ranking" [class.solo]="grupos.length === 1">
+        <section *ngFor="let g of grupos; trackBy: idEquipo" [attr.aria-label]="g.equipo.nombre">
+          <h2>{{ g.equipo.nombre }}</h2>
+          <div class="cromos">
+            <a *ngFor="let j of g.jugadores; trackBy: idJugador" [routerLink]="['/detalle', j.id]"
+              [queryParams]="archivo ? { temporada: '2022-23' } : {}">
+              <app-cromo [jugador]="j" [equipo]="g.equipo"></app-cromo></a>
+            <button *ngIf="!archivo" type="button" class="hueco" (click)="anadir(g.equipo.id)">
+              <ion-icon name="add" aria-hidden="true"></ion-icon>
+              <span>Añadir futbolista<span class="sr">, {{ g.equipo.nombre }}</span></span></button>
+          </div>
+        </section>
+      </div>
+
+      <ng-template #ranking>
+        <ol class="ranking">
+          <li *ngFor="let j of lista; trackBy: idJugador">
+            <a [routerLink]="['/detalle', j.id]" [queryParams]="archivo ? { temporada: '2022-23' } : {}">
+              <app-cromo [jugador]="j" [equipo]="equipoDe(j)"></app-cromo></a>
+          </li>
+        </ol>
+      </ng-template>
+
+      <footer>
+        <p *ngIf="!archivo">{{ conectado ? 'Pruébalo: lo que añades o cambias se guarda en Firebase, en un álbum solo para ti.' : 'Ahora mismo no hay conexión con Firebase y no se ven tus cambios guardados.' }}
+          <button *ngIf="hayCambios" type="button" class="enlace" (click)="restablecer()">Restablecer el álbum</button></p>
+        <p>Proyecto personal de Mario Mateos, sin relación con LaLiga ni con los clubes.</p>
+      </footer>
+    </ng-container>
+  </main>
 </ion-content>
-
-<!--  BOTON AÑADIR -->
-<ion-fab-button class="añadir__boton" (click)="segPantalla()">+</ion-fab-button>
-
-<ion-toolbar>
-  <ion-tabs>
-    <ion-tab-bar slot="bottom">
-      <ion-tab-button  tab="home">
-        <ion-icon  class="iconos" name="football-outline"></ion-icon>
-        INICIO 
-      </ion-tab-button>
-      <ion-tab-button tab="pagina2">
-        <ion-icon class="iconos" name="help-circle-outline"></ion-icon>
-         INFO
-      </ion-tab-button>
-    </ion-tab-bar>
-  </ion-tabs>
-</ion-toolbar>
-
- 
