@@ -66,9 +66,6 @@ header.rotulo {
 .esqueleto .rotulo { height: 40px; width: 55%; margin-bottom: var(--e4); }
 .esqueleto .cromo { aspect-ratio: 1 / 1.62; }
 
-footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--linea); color: var(--suave); font-size: var(--fs-s); }
-footer p { margin: 0 0 4px; }
-
 @media (max-width: 1199px) { .album { gap: 40px 28px; } }
 @media (max-width: 1079px) {
   .album { grid-template-columns: 1fr; }

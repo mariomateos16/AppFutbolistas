@@ -66,3 +66,20 @@
     .foil i:nth-child(#{$i + 1}):hover ~ b { --x: #{($i % 3 - 1) * 17%}; --y: #{(($i - $i % 3) / 3 - 1) * 17%}; }
   }
 }
+// Pie del álbum
+.pie-web {
+  display: grid; grid-template-columns: 1fr auto; gap: var(--e5) var(--e7); align-items: center; margin-top: 64px; padding: var(--e5) var(--e6) var(--e4);
+  border: 1px solid var(--linea); border-top: 3px solid var(--acento); border-radius: var(--r3); background: var(--sup-1); color: var(--suave); font-size: var(--fs-s);
+}
+.pie-web p { margin: 0; }
+.marca-pie { display: flex; align-items: center; gap: 10px; margin-bottom: var(--e2); color: var(--texto); font: 700 1.45rem/1 var(--display); text-transform: uppercase; letter-spacing: .015em; }
+.marca-pie svg { width: 34px; height: 34px; }
+.autor a {
+  display: flex; align-items: center; gap: var(--e2); min-height: 44px; color: var(--texto); text-decoration: none;
+  font: 700 1.75rem/1 var(--display); transition: color var(--t);
+}
+.autor a:hover { color: var(--acento-claro); }
+.autor ion-icon { font-size: 1.25rem; color: var(--acento); transition: transform var(--t); }
+.autor a:hover ion-icon { transform: translate(2px, -2px); }
+.legal { grid-column: 1 / -1; padding-top: var(--e4); border-top: 1px solid var(--linea); }
+@media (max-width: 767px) { .pie-web { grid-template-columns: 1fr; gap: var(--e4); padding: 20px var(--e4) var(--e4); } }
