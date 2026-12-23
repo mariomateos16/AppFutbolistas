@@ -1,22 +1,70 @@
-@font-face { font-family: Anybody; src: url('/assets/fonts/anybody-ext.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF; }
-@font-face { font-family: Anybody; src: url('/assets/fonts/anybody.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
-@font-face { font-family: Archivo; src: url('/assets/fonts/archivo-ext.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF; }
-@font-face { font-family: Archivo; src: url('/assets/fonts/archivo.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
+$latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+$latin-ext: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF;
+
+@font-face { font-family: 'Barlow Condensed'; src: url('/assets/fonts/barlow-condensed-600.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: $latin; }
+@font-face { font-family: 'Barlow Condensed'; src: url('/assets/fonts/barlow-condensed-600-ext.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: $latin-ext; }
+@font-face { font-family: 'Barlow Condensed'; src: url('/assets/fonts/barlow-condensed-700.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: $latin; }
+@font-face { font-family: 'Barlow Condensed'; src: url('/assets/fonts/barlow-condensed-700-ext.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: $latin-ext; }
+@font-face { font-family: Figtree; src: url('/assets/fonts/figtree.woff2') format('woff2'); font-weight: 300 900; font-display: swap; unicode-range: $latin; }
+@font-face { font-family: Figtree; src: url('/assets/fonts/figtree-ext.woff2') format('woff2'); font-weight: 300 900; font-display: swap; unicode-range: $latin-ext; }
+
+// Color de cada equipo sobre fondo oscuro (cabeceras y marcos). Solo presentación:
+// los colores de la camiseta y del cromo siguen en equipos.ts.
+$equipos: (
+  alaves: #3d8fe0, athletic: #ec4a42, atletico: #ea5a50, barcelona: #e0457c, betis: #2fb573, celta: #8ac3ee,
+  deportivo: #5a94ee, elche: #35b56c, espanyol: #38a3ea, getafe: #5a9be8, levante: #e9c46a, malaga: #62b0e8,
+  osasuna: #ea4a60, racing: #2fbf77, rayo: #f04a40, real-madrid: #d9b84a, real-sociedad: #4a95e6, sevilla: #f0506a,
+  valencia: #f28c34, villarreal: #ffe14d, almeria: #ee5a52, cadiz: #ffe14d, castellon: #c9d1d6, girona: #ee5a52,
+  granada: #e8506a, las-palmas: #ffe14d, leganes: #5b97dd, mallorca: #ee5a52, oviedo: #5c8fe0, sporting: #ee5a52,
+  valladolid: #b27ad2, zaragoza: #6a98e6,
+);
 
 :root {
-  color-scheme: light;
-  --papel: #edf1f5;
-  --tinta-base: #101b2d;
-  --suave: #4a5a70;
-  --tarjeta: #ffcb1f;
-  --display: Anybody, 'Arial Black', sans-serif;
+  color-scheme: dark;
+  @each $id, $color in $equipos { --team-#{$id}: #{$color}; }
+
+  // Superficies, de más lejos a más cerca
+  --sup-0: #0b1518;
+  --sup-1: #122125;
+  --sup-2: #1a2e33;
+  --sup-3: #264047;
+  --linea: #29434a;
+  --linea-fuerte: #718d94;
+
+  --texto: #f2f4ec;
+  --suave: #a9bcbf;
+
+  --acento: #ff7a2f;
+  --acento-claro: #ff9a5f;
+  --sobre-acento: #1d0d03;
+  --apoyo: #86d9a8;
+
+  --exito: var(--apoyo);
+  --aviso: #ffd08a;
+  --error: #ff9d96;
+
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --fs-xs: .78rem;
+  --fs-s: .88rem;
+  --fs-m: 1rem;
+  --fs-l: 1.25rem;
+  --fs-xl: clamp(1.5rem, 1.35rem + .6vw, 1.85rem);
+  --fs-xxl: clamp(2.2rem, 1.8rem + 1.9vw, 3.4rem);
+
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; --e7: 48px;
+  --r1: 6px; --r2: 10px; --r3: 16px;
+  --sombra-1: 0 1px 2px #0006;
+  --sombra-2: 0 4px 14px #0007;
+  --sombra-3: 0 16px 40px #000a;
+  --t: 180ms cubic-bezier(.2, .7, .3, 1);
+
   --ancho: 1360px;
   --margen: clamp(16px, 3vw, 40px);
 
-  --ion-font-family: Archivo, system-ui, sans-serif;
-  --ion-background-color: var(--papel);
-  --ion-text-color: var(--tinta-base);
-  --ion-color-primary: #101b2d;
-  --ion-color-primary-rgb: 16, 27, 45;
-  --ion-color-primary-contrast: #ffffff;
+  --ion-font-family: Figtree, system-ui, sans-serif;
+  --ion-background-color: var(--sup-0);
+  --ion-text-color: var(--texto);
+  --ion-color-primary: #ff7a2f;
+  --ion-color-primary-rgb: 255, 122, 47;
+  --ion-color-primary-contrast: #1d0d03;
 }

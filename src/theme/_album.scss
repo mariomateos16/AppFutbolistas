@@ -1,0 +1,68 @@
+// Rejilla de cromos, huecos, esqueletos y estados: los comparten el álbum y la ficha.
+
+.cromos, .ranking, .companeros { display: grid; gap: var(--e4); }
+.cromos { grid-template-columns: repeat(3, 1fr); }
+.solo .cromos, .ranking { grid-template-columns: repeat(6, 1fr); }
+.companeros { grid-template-columns: repeat(auto-fill, minmax(160px, 196px)); }
+.ranking { margin: var(--e6) 0 0; padding: 0; list-style: none; counter-reset: puesto; }
+.ranking li { position: relative; counter-increment: puesto; }
+.ranking li::before {
+  content: counter(puesto); position: absolute; z-index: 3; top: -8px; left: -6px; min-width: 32px; padding: 4px 8px;
+  border-radius: var(--r1); background: var(--texto); color: var(--sup-0); box-shadow: var(--sombra-2);
+  font: 700 1.1rem/1 var(--display); font-variant-numeric: tabular-nums; text-align: center; pointer-events: none;
+}
+:is(.cromos, .ranking, .companeros) a { display: block; height: 100%; color: inherit; text-decoration: none; border-radius: var(--r2); }
+
+.hueco {
+  position: relative; display: grid; place-content: center; justify-items: center; gap: var(--e2); padding: var(--e3); min-height: 60px;
+  border: 2px dashed var(--linea-fuerte); border-radius: var(--r2); background: #12212599; color: var(--suave);
+  font-weight: 600; font-size: var(--fs-s); line-height: 1.25;
+  transition: background var(--t), color var(--t), border-color var(--t);
+}
+.hueco ion-icon { font-size: 1.4rem; padding: 10px; border-radius: 50%; background: var(--sup-3); color: var(--texto); transition: background var(--t), color var(--t), transform var(--t); }
+.hueco:hover { background: var(--sup-1); color: var(--texto); border-color: var(--equipo, var(--acento)); }
+.hueco:hover ion-icon { background: var(--acento); color: var(--sobre-acento); transform: scale(1.08); }
+
+// Entrada escalonada: 300 ms + 260 ms de retraso como mucho
+@keyframes pegar { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+.cromos > *, .ranking li, .companeros a { animation: pegar 300ms cubic-bezier(.2, .7, .3, 1) backwards; animation-delay: 260ms; }
+@for $i from 1 through 6 {
+  .ranking li:nth-child(#{$i}), .companeros a:nth-child(#{$i}), .solo .cromos > :nth-child(#{$i}) { animation-delay: #{($i - 1) * 45}ms; }
+}
+@for $i from 1 through 3 {
+  .album:not(.solo) .cromos > :nth-child(#{$i}) { animation-delay: #{($i - 1) * 60}ms; }
+}
+
+@keyframes latido { 50% { opacity: .45; } }
+.fantasma { display: block; border-radius: var(--r2); background: linear-gradient(160deg, var(--sup-3), var(--sup-2)); animation: latido 1.4s ease-in-out infinite; }
+
+.estado {
+  display: grid; justify-items: center; gap: var(--e3); margin: var(--e6) 0; padding: var(--e7) var(--e4); text-align: center;
+  border: 1px solid var(--linea); border-radius: var(--r3); background: var(--sup-1);
+}
+.estado p { margin: 0; max-width: 46ch; font-size: 1.05rem; }
+.estado > svg { width: 132px; height: auto; }
+.estado > ion-icon { font-size: 2.6rem; color: var(--error); }
+
+@media (max-width: 1199px) { .solo .cromos, .ranking { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 1079px) { .cromos, .solo .cromos, .ranking { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767px) {
+  .cromos, .solo .cromos, .ranking, .companeros { grid-template-columns: 1fr 1fr; gap: var(--e3); }
+  .hueco { grid-column: 1 / -1; grid-auto-flow: column; align-items: center; }
+  .hueco ion-icon { padding: 6px; font-size: 1.2rem; }
+  .cromos a:nth-of-type(odd):last-of-type + .hueco { grid-column: auto; grid-auto-flow: row; }
+}
+/* Brillo «foil»: 9 zonas invisibles; la que está bajo el puntero mueve la luz. Sin JavaScript. */
+.foil { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .foil { position: absolute; inset: 0; z-index: 2; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); overflow: hidden; border-radius: inherit; mix-blend-mode: screen; }
+  .foil b {
+    position: absolute; inset: -50%; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle, #ffffff52, #ff9a5f2e 16%, #86d9a826 28%, #8ac3ee1f 38%, transparent 50%);
+    transform: translate(var(--x, 0), var(--y, 0)); transition: transform 260ms ease-out, opacity 220ms;
+  }
+  .foil:hover b { opacity: 1; }
+  @for $i from 0 through 8 {
+    .foil i:nth-child(#{$i + 1}):hover ~ b { --x: #{($i % 3 - 1) * 17%}; --y: #{(($i - $i % 3) / 3 - 1) * 17%}; }
+  }
+}
