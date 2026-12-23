@@ -1,35 +1,42 @@
 :host { display: block; height: 100%; }
 .cromo {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: var(--fondo);
-  color: var(--tinta);
-  border: 7px solid #fff;
-  border-radius: 5px;
-  box-shadow: 0 1px 2px #101b2d40;
-  overflow: hidden;
+  position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+  padding: 3px; border-radius: var(--r2); box-shadow: var(--sombra-2);
+  background: linear-gradient(165deg, var(--equipo) 30%, transparent 130%), var(--sup-3);
+  transition: transform var(--t), box-shadow var(--t);
 }
 .imagen {
-  aspect-ratio: 1 / .98;
-  display: grid;
-  align-items: end;
-  padding: 12% 10% 0;
-  overflow: hidden;
+  position: relative; aspect-ratio: 1 / .96; display: grid; place-items: center; padding: 10% 14% 14%; overflow: hidden;
+  border-radius: 7px 7px 0 0; color: var(--tinta);
+  background:
+    radial-gradient(34% 7% at 50% 87%, #0009, transparent),
+    radial-gradient(circle at 50% 38%, #ffffff47, transparent 62%),
+    repeating-linear-gradient(115deg, #ffffff12 0 10px, transparent 10px 22px),
+    linear-gradient(transparent 55%, #0000004d),
+    var(--fondo);
 }
 .imagen.con-foto { padding: 0; }
 .imagen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; min-height: 0; }
-.pie { padding: 10px 11px 11px; display: grid; gap: 1px; flex: 1; align-content: start; }
-.nombre {
-  font: 800 1.06rem/1.1 var(--display);
-  font-stretch: 85%;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+.dorsal { position: absolute; top: 7px; left: 10px; font: 700 1.9rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.con-foto .dorsal { color: #fff; text-shadow: 0 1px 4px #000; }
+.pie {
+  position: relative; flex: 1; display: grid; align-content: start; gap: 2px; padding: 19px 11px 10px;
+  border-radius: 0 0 7px 7px; background: var(--sup-1); color: var(--texto);
 }
-.posicion { font-size: .82rem; opacity: .88; }
+.nombre { font: 700 1.32rem/1.05 var(--display); text-wrap: balance; overflow-wrap: anywhere; }
+.posicion {
+  position: absolute; top: -12px; left: 9px; max-width: calc(100% - 18px); padding: 4px 9px 5px; border-radius: 4px;
+  background: var(--texto); color: var(--sup-0); font-size: .74rem; font-weight: 700; line-height: 1.15;
+}
+.posicion.duda { background: var(--aviso); }
+.pais { min-height: 1.4em; color: var(--suave); font-size: .82rem; line-height: 1.4; }
 .cifras {
-  display: flex; flex-wrap: wrap; gap: 0 14px;
-  margin-top: 5px;
-  font-size: .82rem;
+  align-self: end; display: grid; grid-template-columns: 1fr 1fr; margin-top: 6px; padding-top: 8px;
+  border-top: 1px solid var(--linea); color: var(--suave); font-size: .8rem; line-height: 1.2;
 }
-.cifras b { font: 800 1.2rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.cifras > span + span { padding-left: 11px; border-left: 1px solid var(--linea); }
+.cifras b { color: var(--texto); font: 700 1.6rem/1 var(--display); font-variant-numeric: tabular-nums; margin-right: 1px; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :host-context(a:hover) .cromo { transform: translateY(-5px); box-shadow: var(--sombra-3), 0 0 24px -6px var(--equipo); }
+}

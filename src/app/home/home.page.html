@@ -4,9 +4,10 @@
   <main class="pagina">
     <div class="titular">
       <div>
+        <p class="antetitulo">Álbum de cromos</p>
         <h1>Liga {{ archivo ? '2022/23' : temporada?.nombre }}</h1>
-        <p *ngIf="temporada">{{ estado }}<ng-container *ngIf="!archivo">. Goles y asistencias a {{ fecha }}.</ng-container></p>
-        <p *ngIf="!temporada">{{ error ? 'Sin datos' : 'Cargando futbolistas' }}</p>
+        <p class="situacion" *ngIf="temporada"><strong [class.viva]="temporada.estado === 'en_curso'">{{ estado }}<span class="sr" *ngIf="!archivo">. </span></strong><span *ngIf="!archivo">Goles y asistencias a {{ fecha }}.</span></p>
+        <p class="situacion" *ngIf="!temporada">{{ error ? 'Sin datos' : 'Cargando futbolistas' }}</p>
       </div>
       <label class="temporada">Temporada
         <select [ngModel]="archivo ? '2022-23' : 'actual'" (ngModelChange)="verTemporada($event)">
@@ -17,33 +18,37 @@
     </div>
 
     <div class="campo" role="group" aria-label="Elige un equipo" [class.pocos]="temporada && temporada.equipos.length < 10">
-      <svg class="lineas" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
-        <g fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke">
-          <rect x="16" y="16" width="1168" height="388"/>
-          <path d="M600 16V404M16 100H180V320H16M1184 100H1020V320H1184M16 160H72V260H16M1184 160H1128V260H1184"/>
-          <circle cx="600" cy="210" r="86"/>
-        </g>
-      </svg>
-      <svg class="lineas vertical" viewBox="0 0 360 420" preserveAspectRatio="none" aria-hidden="true">
-        <g fill="none" stroke="#fff" stroke-width="2">
-          <path d="M8 8H352V412H8ZM8 210H352M90 8V66H270V8M90 412V354H270V412"/><circle cx="180" cy="210" r="52"/>
-        </g>
-      </svg>
-      <button *ngFor="let e of temporada?.equipos" type="button" (click)="elegirEquipo(e.id)"
+      <div class="lineas" aria-hidden="true"><i class="circulo"></i><i class="area"></i><i class="area"></i></div>
+      <ng-container *ngIf="!temporada && !error">
+        <span class="fantasma" aria-hidden="true" *ngFor="let i of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]"></span>
+      </ng-container>
+      <button *ngFor="let e of temporada?.equipos" type="button" (click)="elegirEquipo(e.id)" [style.--equipo]="'var(--team-' + e.id + ', var(--suave))'"
         [attr.aria-pressed]="equipo === e.id" [class.apagado]="equipo && equipo !== e.id">
         <app-camiseta [equipo]="e"></app-camiseta>
         <span>{{ e.nombre }}</span>
       </button>
     </div>
 
-    <div class="aviso-error" *ngIf="error" role="alert">
+    <div class="aviso-error estado" *ngIf="error" role="alert">
+      <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
       <p>No se han podido cargar los futbolistas de la 2022/23. Comprueba la conexión e inténtalo de nuevo.</p>
       <button type="button" class="boton" (click)="cargar()">Reintentar</button>
+    </div>
+
+    <div class="esqueleto" *ngIf="!temporada && !error" aria-hidden="true">
+      <span class="fantasma barra"></span>
+      <div class="album">
+        <section *ngFor="let g of [1, 2]">
+          <span class="fantasma rotulo"></span>
+          <div class="cromos"><span class="fantasma cromo" *ngFor="let c of [1, 2, 3]"></span></div>
+        </section>
+      </div>
     </div>
 
     <ng-container *ngIf="temporada">
       <div class="controles">
         <label class="buscar">Buscar
+          <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
           <input type="search" placeholder="Nombre, país o equipo" [ngModel]="busqueda" (ngModelChange)="filtrar({ buscar: $event })">
         </label>
         <label>Posición
@@ -58,7 +63,7 @@
           </select>
         </label>
         <button *ngIf="!archivo" type="button" class="boton" (click)="anadir()">
-          <ion-icon name="add" aria-hidden="true"></ion-icon>Añadir futbolista</button>
+          <ion-icon name="add-outline" aria-hidden="true"></ion-icon>Añadir futbolista</button>
       </div>
 
       <div class="filtro" *ngIf="filtrando">
@@ -66,19 +71,29 @@
         <button type="button" class="enlace" (click)="limpiar()">Quitar filtros</button>
       </div>
 
-      <div class="vacio" *ngIf="!lista.length && (vista !== 'equipos' || !grupos.length)">
+      <div class="vacio estado" *ngIf="!lista.length && (vista !== 'equipos' || !grupos.length)">
+        <svg viewBox="0 0 132 110" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="22" y="14" width="62" height="82" rx="8" transform="rotate(-8 53 55)" stroke="#718d94" stroke-width="3" stroke-dasharray="7 7"/>
+          <path d="M45 40 33 48l5 9 5-2v23h22V52l5 1 3-10-14-5c-3 5-11 6-14 2Z" fill="#264047"/>
+          <circle cx="86" cy="62" r="20" fill="#122125" stroke="#ff7a2f" stroke-width="5"/><path d="m101 77 15 16" stroke="#ff7a2f" stroke-width="7"/>
+        </svg>
         <p>Ningún futbolista coincide con la búsqueda.</p>
       </div>
 
       <div class="album" *ngIf="vista === 'equipos'; else ranking" [class.solo]="grupos.length === 1">
-        <section *ngFor="let g of grupos; trackBy: idEquipo" [attr.aria-label]="g.equipo.nombre">
-          <h2>{{ g.equipo.nombre }}</h2>
+        <section *ngFor="let g of grupos; trackBy: idEquipo" [attr.aria-label]="g.equipo.nombre"
+          [style.--equipo]="'var(--team-' + g.equipo.id + ', var(--suave))'">
+          <header class="rotulo">
+            <app-camiseta [equipo]="g.equipo"></app-camiseta>
+            <h2>{{ g.equipo.nombre }}</h2>
+            <span class="cuenta">{{ g.jugadores.length }} {{ g.jugadores.length === 1 ? 'futbolista' : 'futbolistas' }}</span>
+          </header>
           <div class="cromos">
             <a *ngFor="let j of g.jugadores; trackBy: idJugador" [routerLink]="['/detalle', j.id]"
               [queryParams]="archivo ? { temporada: '2022-23' } : {}">
               <app-cromo [jugador]="j" [equipo]="g.equipo"></app-cromo></a>
             <button *ngIf="!archivo" type="button" class="hueco" (click)="anadir(g.equipo.id)">
-              <ion-icon name="add" aria-hidden="true"></ion-icon>
+              <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
               <span>Añadir futbolista<span class="sr">, {{ g.equipo.nombre }}</span></span></button>
           </div>
         </section>
