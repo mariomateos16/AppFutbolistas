@@ -2,9 +2,13 @@
 
 <ion-content>
   <main class="pagina">
+    <p class="antetitulo">Primera División</p>
     <h1>La liga</h1>
     <p class="intro">La Primera División española enfrenta a 20 equipos durante 38 jornadas. Los tres últimos bajan a Segunda y otros tres suben para ocupar su sitio.</p>
 
+    <div class="tablas" *ngIf="!temporada" aria-hidden="true">
+      <span class="fantasma" *ngFor="let t of [1, 2, 3]"></span>
+    </div>
     <div class="tablas" *ngIf="temporada">
       <section *ngIf="goleadores.length">
         <h2>Más goles</h2>

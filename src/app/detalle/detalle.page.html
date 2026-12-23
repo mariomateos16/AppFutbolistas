@@ -1,8 +1,8 @@
 <ion-header class="ion-no-border"><app-cabecera></app-cabecera></ion-header>
 
-<ion-content [style.--background]="equipo?.fondo ?? null">
-  <main class="pagina" *ngIf="jugador && equipo; else sinJugador" [style.color]="tinta" [style.--foco]="tinta">
-    <a class="volver" routerLink="/home" [queryParams]="params"><ion-icon name="arrow-back" aria-hidden="true"></ion-icon>Volver al álbum</a>
+<ion-content>
+  <main class="pagina" *ngIf="jugador && equipo; else sinJugador" [style.--equipo]="'var(--team-' + equipo.id + ', var(--suave))'" [style.--fondo]="equipo.fondo">
+    <a class="volver" routerLink="/home" [queryParams]="params"><ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>Volver al álbum</a>
 
     <div class="ficha">
       <div class="lamina" [class.con-foto]="jugador.imagen && !fotoRota">
@@ -29,7 +29,7 @@
 
         <div class="botones" *ngIf="!archivo">
           <button type="button" class="boton" (click)="editar()">{{ jugador.imagen ? 'Editar' : 'Editar o añadir foto' }}</button>
-          <button type="button" class="boton perfil" (click)="borrar()">Borrar</button>
+          <button type="button" class="boton claro" (click)="borrar()">Borrar</button>
         </div>
       </div>
     </div>
@@ -45,12 +45,17 @@
 
   <ng-template #sinJugador>
     <main class="pagina">
-      <p *ngIf="cargando">Cargando futbolista</p>
-      <ng-container *ngIf="!cargando">
+      <p class="sr" *ngIf="cargando">Cargando futbolista</p>
+      <div class="ficha" *ngIf="cargando" aria-hidden="true">
+        <span class="fantasma lamina"></span>
+        <div><span class="fantasma linea"></span><span class="fantasma linea corta"></span><span class="fantasma linea alta"></span></div>
+      </div>
+      <div class="estado" *ngIf="!cargando">
+        <ion-icon name="help-circle-outline" aria-hidden="true"></ion-icon>
         <h1>Este futbolista no está en el álbum</h1>
         <p>Puede que lo hayas borrado o que se añadiera en otro navegador.</p>
         <a class="boton" routerLink="/home">Volver al álbum</a>
-      </ng-container>
+      </div>
     </main>
   </ng-template>
 </ion-content>

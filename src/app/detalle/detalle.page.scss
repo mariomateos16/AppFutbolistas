@@ -1,31 +1,47 @@
-.volver { display: inline-flex; align-items: center; gap: 8px; color: inherit; font-weight: 600; min-height: 44px; }
-.ficha { display: grid; grid-template-columns: minmax(280px, 460px) 1fr; gap: 60px; align-items: center; margin-top: 10px; }
-.lamina { display: grid; align-items: center; aspect-ratio: 1 / 1.02; }
-.lamina.con-foto { border: 10px solid #fff; border-radius: 6px; overflow: hidden; background: #ffffff26; }
+.volver { display: inline-flex; align-items: center; gap: var(--e2); color: var(--suave); font-weight: 600; min-height: 44px; text-decoration: none; }
+.volver:hover { color: var(--texto); }
+.volver ion-icon { font-size: 1.2rem; }
+.ficha {
+  display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: 56px; align-items: center; margin-top: var(--e2); padding: var(--e6);
+  border: 1px solid var(--linea); border-radius: var(--r3); background: var(--sup-1); box-shadow: var(--sombra-2);
+}
+.lamina {
+  display: grid; align-items: center; aspect-ratio: 1 / 1.12; padding: 9%; border-radius: var(--r2); overflow: hidden;
+  box-shadow: 0 0 0 4px var(--equipo), 0 0 60px -14px var(--equipo);
+  background:
+    radial-gradient(circle at 50% 40%, #ffffff47, transparent 62%),
+    repeating-linear-gradient(115deg, #ffffff12 0 18px, transparent 18px 40px),
+    linear-gradient(transparent 55%, #0000004d), var(--fondo);
+}
+.lamina app-camiseta { filter: drop-shadow(0 14px 14px #0007); }
+.lamina.con-foto { padding: 0; }
 .lamina img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: top; display: block; }
 .datos { min-width: 0; }
-h1 { font: 900 clamp(2.4rem, 6.4vw, 5.4rem)/.92 var(--display); font-stretch: 100%; margin: 0; overflow-wrap: anywhere; }
-h1 span { display: block; font-size: .42em; font-weight: 700; line-height: 1.15; }
-.resumen { font-size: 1.2rem; margin: 12px 0 0; }
-.nota { margin: 8px 0 0; }
-.marcador { display: flex; gap: 44px; margin: 28px 0; }
-.marcador div { font-weight: 600; }
-.marcador b { display: block; font: 900 4.6rem/.9 var(--display); font-stretch: 85%; }
-dl { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
-dt { font-size: .9rem; opacity: .88; }
-dd { margin: 0; font-weight: 700; font-size: 1.08rem; }
-.botones { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
-.perfil { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
-.perfil:hover { background: #0003; }
-section { margin-top: 60px; }
-h2 { font: 800 1.35rem/1.1 var(--display); margin: 0 0 14px; }
-.companeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 190px)); gap: 14px; }
-.companeros a { color: inherit; text-decoration: none; }
+h1 { font-size: clamp(2.6rem, 2rem + 3.4vw, 4.8rem); line-height: .9; overflow-wrap: anywhere; }
+h1 span { display: block; font-size: .46em; font-weight: 600; line-height: 1.15; color: var(--suave); }
+.resumen { font-size: 1.15rem; margin: 14px 0 0; padding-left: 12px; border-left: 4px solid var(--equipo); }
+.nota { margin: var(--e3) 0 0; color: var(--aviso); }
+.marcador { display: flex; gap: var(--e3); margin: 28px 0; }
+.marcador div { min-width: 132px; padding: 14px 18px; border-radius: var(--r2); background: var(--sup-2); color: var(--suave); font-weight: 600; }
+.marcador b { display: block; color: var(--texto); font: 700 3.6rem/.95 var(--display); font-variant-numeric: tabular-nums; }
+dl { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 0; }
+dt { font-size: var(--fs-s); color: var(--suave); }
+dd { margin: 0; font-weight: 600; font-size: 1.05rem; }
+.botones { display: flex; gap: 10px; margin-top: var(--e6); flex-wrap: wrap; }
+section { margin-top: var(--e7); }
+h2 { margin: 0 0 var(--e4); }
+.estado h1 { font-size: var(--fs-xl); line-height: 1.1; }
+.estado > ion-icon { color: var(--suave); }
+span.lamina { box-shadow: none; padding: 0; background: var(--sup-2); }
+.linea { height: 56px; width: 70%; margin-bottom: var(--e4); }
+.linea.corta { height: 24px; width: 40%; }
+.linea.alta { height: 96px; width: 55%; }
+@media (max-width: 1023px) { .ficha { grid-template-columns: minmax(220px, 300px) 1fr; gap: var(--e6); padding: var(--e5); } }
 @media (max-width: 767px) {
-  .ficha { grid-template-columns: 1fr; gap: 20px; }
-  .lamina { max-width: 270px; width: 100%; margin: auto; }
+  .ficha { grid-template-columns: 1fr; gap: var(--e5); padding: var(--e4); }
+  .lamina { max-width: 240px; width: 100%; margin: var(--e2) auto 0; }
   .marcador { margin: 20px 0; }
-  .marcador b { font-size: 3.6rem; }
+  .marcador div { flex: 1; min-width: 0; padding: 12px 14px; }
+  .marcador b { font-size: 3rem; }
   .botones .boton { flex: 1; }
-  .companeros { grid-template-columns: 1fr 1fr; }
 }
