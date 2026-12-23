@@ -53,6 +53,9 @@ label { display: grid; gap: 6px; font-size: var(--fs-s); font-weight: 600; color
 
 .album { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 40px; margin-top: var(--e6); }
 .album.solo { grid-template-columns: 1fr; }
+// En las temporadas pasadas no hay hueco para añadir: dos cromos por equipo
+.album.parejas .cromos { grid-template-columns: 1fr 1fr; }
+@media (min-width: 1200px) { .album.parejas { grid-template-columns: repeat(3, 1fr); } }
 // Lo que queda fuera de pantalla no se pinta. El margen deja sitio a sombras y foco
 .album section { min-width: 0; margin: -16px; padding: 16px; content-visibility: auto; contain-intrinsic-size: auto 400px; }
 header.rotulo {
@@ -68,11 +71,12 @@ header.rotulo {
 
 @media (max-width: 1199px) { .album { gap: 40px 28px; } }
 @media (max-width: 1079px) {
-  .album { grid-template-columns: 1fr; }
+  .album:not(.parejas) { grid-template-columns: 1fr; }
   .controles, .controles:not(:has(.boton)) { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 899px) { .campo { padding: 24px 18px; } .campo button > span { font-size: .74rem; padding: 4px 5px 5px; } }
 @media (max-width: 767px) {
+  .album.parejas { grid-template-columns: 1fr; }
   .titular { align-items: stretch; flex-direction: column; gap: var(--e4); }
   .temporada { grid-template-columns: auto 1fr; align-items: center; gap: var(--e3); }
   .campo { grid-template-columns: repeat(4, 1fr); padding: 20px 10px; gap: 10px 2px; background: radial-gradient(120% 90% at 50% 45%, transparent 45%, #04100ccc), repeating-linear-gradient(#17583a 0 10%, #134d32 10% 20%); }

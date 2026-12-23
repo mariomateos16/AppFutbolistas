@@ -31,10 +31,11 @@
 .posicion.duda { background: var(--aviso); }
 .pais { min-height: 1.4em; color: var(--suave); font-size: .82rem; line-height: 1.4; }
 .cifras {
-  align-self: end; display: grid; grid-template-columns: 1fr 1fr; margin-top: 6px; padding-top: 8px;
+  align-self: end; display: grid; grid-template-columns: 1fr auto; margin-top: 6px; padding-top: 8px;
   border-top: 1px solid var(--linea); color: var(--suave); font-size: .8rem; line-height: 1.2;
 }
-.cifras > span + span { padding-left: 11px; border-left: 1px solid var(--linea); }
+.cifras > span { white-space: nowrap; }
+.cifras > span + span { padding-left: 8px; border-left: 1px solid var(--linea); }
 .cifras b { color: var(--texto); font: 700 1.6rem/1 var(--display); font-variant-numeric: tabular-nums; margin-right: 1px; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

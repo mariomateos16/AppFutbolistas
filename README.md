@@ -13,7 +13,9 @@ Permite ver los 20 equipos, buscar y ordenar futbolistas, y añadir, editar o bo
 - **Cambios de los visitantes.** Se guardan en Firestore. Cada visitante tiene su propio álbum en
   `visitantes/{id}/temporadas/{temporada}/cambios`, así que nadie toca los datos de los demás.
   De un futbolista editado se conserva solo lo que cambió el visitante; el resto se sigue actualizando.
-- **Temporada 2022/23.** Es la versión original de la app y se lee de Firestore, solo en modo lectura.
+- **Temporadas pasadas.** De la 2022/23 a la 2025/26, solo en modo lectura. Los datos están en
+  `src/app/temporadas-pasadas.ts` (fuente: ESPN). Para añadir otra, inclúyela ahí y en `src/app/temporadas.ts`.
+  Las fotos de la 2022/23, la versión original de la app, se leen de Firestore.
 
 ## Desarrollo
 

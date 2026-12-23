@@ -5,14 +5,14 @@
     <div class="titular">
       <div>
         <p class="antetitulo">Álbum de cromos</p>
-        <h1>Liga {{ archivo ? '2022/23' : temporada?.nombre }}</h1>
+        <h1>Liga {{ archivo ? nombreArchivo : temporada?.nombre }}</h1>
         <p class="situacion" *ngIf="temporada"><strong [class.viva]="temporada.estado === 'en_curso'">{{ estado }}<span class="sr" *ngIf="!archivo">. </span></strong><span *ngIf="!archivo">Goles y asistencias a {{ fecha }}.</span></p>
         <p class="situacion" *ngIf="!temporada">{{ error ? 'Sin datos' : 'Cargando futbolistas' }}</p>
       </div>
       <label class="temporada">Temporada
-        <select [ngModel]="archivo ? '2022-23' : 'actual'" (ngModelChange)="verTemporada($event)">
+        <select [ngModel]="archivo || 'actual'" (ngModelChange)="verTemporada($event)">
           <option value="actual">Actual</option>
-          <option value="2022-23">2022/23</option>
+          <option *ngFor="let t of pasadas" [value]="t.id">{{ t.nombre }}</option>
         </select>
       </label>
     </div>
@@ -31,7 +31,7 @@
 
     <div class="aviso-error estado" *ngIf="error" role="alert">
       <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
-      <p>No se han podido cargar los futbolistas de la 2022/23. Comprueba la conexión e inténtalo de nuevo.</p>
+      <p>No se han podido cargar los futbolistas de la {{ nombreArchivo }}. Comprueba la conexión e inténtalo de nuevo.</p>
       <button type="button" class="boton" (click)="cargar()">Reintentar</button>
     </div>
 
@@ -80,7 +80,7 @@
         <p>Ningún futbolista coincide con la búsqueda.</p>
       </div>
 
-      <div class="album" *ngIf="vista === 'equipos'; else ranking" [class.solo]="grupos.length === 1">
+      <div class="album" *ngIf="vista === 'equipos'; else ranking" [class.solo]="grupos.length === 1" [class.parejas]="archivo && grupos.length > 1">
         <section *ngFor="let g of grupos; trackBy: idEquipo" [attr.aria-label]="g.equipo.nombre"
           [style.--equipo]="'var(--team-' + g.equipo.id + ', var(--suave))'">
           <header class="rotulo">
@@ -90,7 +90,7 @@
           </header>
           <div class="cromos">
             <a *ngFor="let j of g.jugadores; trackBy: idJugador" [routerLink]="['/detalle', j.id]"
-              [queryParams]="archivo ? { temporada: '2022-23' } : {}">
+              [queryParams]="archivo ? { temporada: archivo } : {}">
               <app-cromo [jugador]="j" [equipo]="g.equipo"></app-cromo></a>
             <button *ngIf="!archivo" type="button" class="hueco" (click)="anadir(g.equipo.id)">
               <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
@@ -102,7 +102,7 @@
       <ng-template #ranking>
         <ol class="ranking">
           <li *ngFor="let j of lista; trackBy: idJugador">
-            <a [routerLink]="['/detalle', j.id]" [queryParams]="archivo ? { temporada: '2022-23' } : {}">
+            <a [routerLink]="['/detalle', j.id]" [queryParams]="archivo ? { temporada: archivo } : {}">
               <app-cromo [jugador]="j" [equipo]="equipoDe(j)"></app-cromo></a>
           </li>
         </ol>

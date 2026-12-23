@@ -4,19 +4,22 @@ import { Subscription } from 'rxjs';
 import { AccionesService } from '../compartido/acciones.service';
 import { Equipo, Futbol, POSICIONES, Temporada, nombreCompleto, slug } from '../futbol';
 import { LigaService } from '../liga.service';
+import { PASADAS, pasada } from '../temporadas';
 
 type Vista = 'equipos' | 'goles' | 'asistencias';
 
 @Component({ selector: 'app-home', templateUrl: 'home.page.html', styleUrls: ['home.page.scss'] })
 export class HomePage implements OnInit, OnDestroy {
   readonly posiciones = POSICIONES;
+  readonly pasadas = PASADAS;
   readonly vistas: { id: Vista; texto: string }[] = [
     { id: 'equipos', texto: 'Por equipos' }, { id: 'goles', texto: 'Por goles' }, { id: 'asistencias', texto: 'Por asistencias' },
   ];
 
   temporada: Temporada | null = null;
   error = false;
-  archivo = false;
+  /** Id de la temporada pasada que se ve; vacío en la actual */
+  archivo = '';
   equipo = '';
   posicion = '';
   busqueda = '';
@@ -31,10 +34,10 @@ export class HomePage implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.subs.add(this.liga.temporada$.subscribe(t => {
-      if (t && !!t.soloLectura === this.archivo) { this.temporada = t; this.calcular(); }
+      if (t && (t.soloLectura ? t.id : '') === this.archivo) { this.temporada = t; this.calcular(); }
     }));
     this.subs.add(this.ruta.queryParamMap.subscribe(p => {
-      const archivo = p.get('temporada') === '2022-23';
+      const archivo = pasada(p.get('temporada'));
       this.equipo = p.get('equipo') ?? '';
       this.posicion = p.get('posicion') ?? '';
       this.busqueda = p.get('buscar') ?? '';
@@ -53,11 +56,12 @@ export class HomePage implements OnInit, OnDestroy {
 
   async cargar() {
     this.error = false;
-    try { await this.liga.cargar(this.archivo ? '2022-23' : 'actual'); }
+    try { await this.liga.cargar(this.archivo || 'actual'); }
     catch { this.error = true; }
   }
 
   get hayCambios() { return !this.archivo && !!this.temporada && this.liga.hayCambios; }
+  get nombreArchivo() { return this.pasadas.find(t => t.id === this.archivo)?.nombre; }
   get conectado() { return this.liga.conectado; }
   get filtrando() { return !!(this.equipo || this.posicion || this.busqueda); }
   get equipoElegido() { return this.temporada?.equipos.find(e => e.id === this.equipo); }
@@ -77,7 +81,7 @@ export class HomePage implements OnInit, OnDestroy {
   }
   elegirEquipo(id: string) { this.filtrar({ equipo: this.equipo === id ? null : id }); }
   verTemporada(id: string) {
-    this.router.navigate([], { relativeTo: this.ruta, queryParams: id === '2022-23' ? { temporada: id } : {} });
+    this.router.navigate([], { relativeTo: this.ruta, queryParams: pasada(id) ? { temporada: id } : {} });
   }
   limpiar() { this.filtrar({ equipo: null, posicion: null, buscar: null }); }
 

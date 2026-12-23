@@ -54,16 +54,17 @@ export class LigaService {
   private cambios = new Map<string, Map<string, Cambio>>();
   private leyendo = new Map<string, Promise<void>>();
   private pedida = '';
+  private conFotos = false;
 
   constructor(private firestore: FirestoreService) {}
 
   get actual() { return this.temporada$.value; }
 
   /** Muestra los datos cuanto antes y después aplica lo guardado en Firebase. */
-  async cargar(id: 'actual' | '2022-23' = 'actual'): Promise<Temporada> {
+  async cargar(id = 'actual'): Promise<Temporada> {
     this.pedida = id;
     if (!this.pendientes.has(id)) {
-      const p = id === '2022-23' ? this.firestore.temporadaOriginal() : this.enVivo();
+      const p = id === 'actual' ? this.enVivo() : this.terminada(id);
       this.pendientes.set(id, p);
       p.catch(() => this.pendientes.delete(id));
     }
@@ -73,6 +74,9 @@ export class LigaService {
     emitir();
     if (!t.soloLectura) {
       await this.leerCambios(t.id);
+      emitir();
+    } else if (id === '2022-23' && !this.conFotos) {
+      await this.ponerFotos(t);
       emitir();
     }
     return this.aplicar(t);
@@ -146,6 +150,25 @@ export class LigaService {
 
   private original(id: string) {
     return this.originales.get(this.actual!.id)?.jugadores.find(x => x.id === id);
+  }
+
+  private async terminada(id: string): Promise<Temporada> {
+    const { TEMPORADAS_PASADAS } = await import('./temporadas-pasadas');
+    const t = TEMPORADAS_PASADAS.find(x => x.id === id)!;
+    return { ...t, jugadores: [...t.jugadores] };
+  }
+
+  /** La 2022/23 fue el primer álbum: sus fotos siguen en Firestore. Sin conexión se ve sin ellas. */
+  private async ponerFotos(t: Temporada) {
+    try {
+      const { jugadores } = await this.firestore.temporadaOriginal();
+      const clave = (j: Futbol) => slug(`${j.nombre} ${j.apellido}`);
+      for (const o of jugadores.filter(x => x.imagen)) {
+        const i = t.jugadores.findIndex(j => j.equipo === o.equipo && clave(o).startsWith(clave(j)));
+        if (i >= 0) { t.jugadores[i] = { ...t.jugadores[i], imagen: o.imagen }; }
+      }
+      this.conFotos = true;
+    } catch { /* se reintenta la próxima vez */ }
   }
 
   private async enVivo(): Promise<Temporada> {

@@ -4,6 +4,7 @@ import { Subscription } from 'rxjs';
 import { AccionesService } from '../compartido/acciones.service';
 import { Equipo, Futbol, Temporada, nombreCompleto, tintaSobre } from '../futbol';
 import { LigaService } from '../liga.service';
+import { pasada } from '../temporadas';
 
 @Component({ selector: 'app-detalle', templateUrl: './detalle.page.html', styleUrls: ['./detalle.page.scss'] })
 export class DetallePage implements OnInit, OnDestroy {
@@ -13,7 +14,7 @@ export class DetallePage implements OnInit, OnDestroy {
   companeros: Futbol[] = [];
   cargando = true;
   fotoRota = false;
-  archivo = this.ruta.snapshot.queryParamMap.get('temporada') === '2022-23';
+  archivo = pasada(this.ruta.snapshot.queryParamMap.get('temporada'));
   private id = this.ruta.snapshot.paramMap.get('id')!;
   private sub?: Subscription;
 
@@ -22,9 +23,9 @@ export class DetallePage implements OnInit, OnDestroy {
 
   async ngOnInit() {
     this.sub = this.liga.temporada$.subscribe(t => {
-      if (t && !!t.soloLectura === this.archivo) { this.mostrar(t); }
+      if (t && (t.soloLectura ? t.id : '') === this.archivo) { this.mostrar(t); }
     });
-    try { await this.liga.cargar(this.archivo ? '2022-23' : 'actual'); } catch { /* se muestra "no encontrado" */ }
+    try { await this.liga.cargar(this.archivo || 'actual'); } catch { /* se muestra "no encontrado" */ }
     this.cargando = false;
   }
   ngOnDestroy() { this.sub?.unsubscribe(); }
@@ -39,7 +40,7 @@ export class DetallePage implements OnInit, OnDestroy {
 
   get nombre() { return nombreCompleto(this.jugador!); }
   get tinta() { return tintaSobre(this.equipo!.fondo); }
-  get params() { return this.archivo ? { temporada: '2022-23' } : {}; }
+  get params() { return this.archivo ? { temporada: this.archivo } : {}; }
   nombreDe(j: Futbol) { return nombreCompleto(j); }
 
   editar() { this.acciones.formulario(this.jugador); }
