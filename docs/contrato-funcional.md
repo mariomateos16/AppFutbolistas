@@ -78,3 +78,8 @@ Por debajo de 768 px la navegación pasa abajo, fija, y el formulario ocupa toda
 | `npm run lint` | **Falla** en los 35 `.ts`: el analizador no admite `es2022` (ver `pendientes.md`) |
 | Lighthouse móvil, 3 pasadas | Rendimiento 90-93, accesibilidad 100, buenas prácticas 96 |
 | Lighthouse escritorio | Rendimiento 100, accesibilidad 100, buenas prácticas 96 |
+
+## Resultado tras el rediseño
+
+Los nueve recorridos dan el mismo resultado que en la versión anterior (0 diferencias). «Restablecer el álbum» y subir o
+arrastrar una foto no entraron en la comparación automática; su código no ha cambiado.
