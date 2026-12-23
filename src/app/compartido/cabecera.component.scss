@@ -1,25 +1,33 @@
-:host { display: block; background: var(--tinta-base); color: #fff; padding-top: env(safe-area-inset-top); }
+:host { display: block; background: var(--sup-1); border-bottom: 1px solid var(--linea); padding-top: env(safe-area-inset-top); }
 .barra {
   max-width: var(--ancho); margin: auto; padding: 0 var(--margen);
-  height: 58px; display: flex; align-items: center; justify-content: space-between;
+  height: 60px; display: flex; align-items: center; justify-content: space-between;
 }
 a { color: inherit; text-decoration: none; }
-.marca { font: 900 1.3rem/1 var(--display); font-stretch: 120%; }
-nav { display: flex; gap: 6px; height: 100%; }
+.marca { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 700 1.55rem/1 var(--display); text-transform: uppercase; letter-spacing: .015em; }
+.marca svg { width: 36px; height: 36px; transition: transform var(--t); }
+.marca:hover svg { transform: rotate(8deg); }
+nav { display: flex; gap: var(--e1); height: 100%; }
 nav a {
-  display: flex; align-items: center; gap: 7px; padding: 0 14px; font-weight: 600;
-  box-shadow: inset 0 0 0 var(--tarjeta);
+  position: relative; display: flex; align-items: center; gap: var(--e2); padding: 0 var(--e4);
+  color: var(--suave); font-weight: 600; transition: color var(--t);
 }
-nav a.activo { box-shadow: inset 0 -4px 0 var(--tarjeta); }
-nav a:hover { color: var(--tarjeta); }
-a:focus-visible { outline-color: var(--tarjeta); outline-offset: -3px; }
+nav a::after {
+  content: ''; position: absolute; inset: auto var(--e3) -1px; height: 3px; border-radius: 3px 3px 0 0;
+  background: var(--acento); transform: scaleX(0); transition: transform var(--t);
+}
+nav a:hover, nav a.activo { color: var(--texto); }
+nav a.activo::after { transform: none; }
+nav a.activo ion-icon { color: var(--acento); }
+nav ion-icon { font-size: 1.2rem; }
+a:focus-visible { outline-offset: -3px; }
 @media (max-width: 767px) {
-  .barra { height: 50px; }
+  .barra { height: 54px; }
   nav {
     position: fixed; z-index: 20; inset: auto 0 0; height: auto; gap: 0;
-    background: var(--tinta-base); padding-bottom: env(safe-area-inset-bottom);
+    background: var(--sup-1); border-top: 1px solid var(--linea); padding-bottom: env(safe-area-inset-bottom);
   }
-  nav a { flex: 1; flex-direction: column; gap: 2px; padding: 8px 0 7px; font-size: .78rem; justify-content: center; }
-  nav a.activo { box-shadow: inset 0 4px 0 var(--tarjeta); }
-  nav ion-icon { font-size: 1.35rem; }
+  nav a { flex: 1; flex-direction: column; gap: 2px; padding: 9px 0 8px; font-size: var(--fs-xs); justify-content: center; }
+  nav a::after { inset: -1px 34% auto; border-radius: 0 0 3px 3px; }
+  nav ion-icon { font-size: 1.4rem; }
 }
