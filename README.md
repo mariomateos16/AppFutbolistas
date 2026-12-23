@@ -1,4 +1,4 @@
-# Álbum de Liga
+# Álbum de LaLiga
 
 Álbum de futbolistas de la Primera División hecho con Angular, Ionic y Firebase.
 Permite ver los 20 equipos, buscar y ordenar futbolistas, y añadir, editar o borrar cromos con foto.
